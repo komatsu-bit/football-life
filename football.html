@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07131f">
+<title>FOOTBALL LIFE | サッカー人生</title>
+<style>
+:root{--bg:#07131f;--panel:#102437;--panel2:#163149;--line:#29465d;--text:#f2f7fb;--muted:#9bb0c1;--cyan:#56d9ff;--gold:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#1b4860 0,#07131f 48%);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;min-height:100vh}
+main{max-width:850px;margin:auto;padding:18px 14px 48px}.brand{text-align:center;letter-spacing:.18em;color:#9cecff;font-size:12px;font-weight:900}.hero{text-align:center;margin:7px 0 18px}.hero h1{font-size:clamp(28px,7vw,44px);margin:0;letter-spacing:.04em;text-shadow:0 0 22px #39b8df66}.hero p{color:var(--muted);margin:4px 0}
+.panel{background:linear-gradient(145deg,#122b40,#0c1d2c);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 12px 32px #0003}
+h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}h2:before{content:"";width:4px;height:18px;background:var(--cyan);border-radius:4px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #38566d;background:#071725;color:white;font-size:16px}
+button{border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:800;color:#07131f;background:linear-gradient(100deg,#72e2ff,#42b8e4);cursor:pointer;box-shadow:0 5px 18px #31b9e455}
+button:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(1)}.secondary{background:#203d53;color:#eaf7ff;box-shadow:none;border:1px solid #42617a}.goldbtn{background:linear-gradient(100deg,#ffe18a,#ffae35)}.danger{background:#542e3a;color:#ffe9ed}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#081a28;border:1px solid #25445a;border-radius:12px;padding:10px 7px;text-align:center}.stat b{display:block;font-size:22px;color:#fff}.stat span{font-size:11px;color:var(--muted)}
+.overall{display:flex;align-items:center;justify-content:space-between;background:#081a28;border:1px solid #35556c;border-radius:12px;padding:12px;margin-bottom:10px}.overall strong{font-size:30px;color:var(--gold)}
+.slotbox{background:#050e17;border:1px solid #3d6077;border-radius:16px;padding:14px;text-align:center;overflow:hidden}.slot-label{color:#9bb0c1;font-size:12px;letter-spacing:.12em}.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.reel{min-height:76px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(180deg,#18364b,#0b1a27);border:2px solid #45667c;font-size:clamp(18px,4vw,25px);font-weight:950;text-shadow:0 2px 8px #000}.reel.spinning{animation:pulse .12s infinite alternate}.slotbox.blue{border-color:#38aaff;box-shadow:0 0 24px #168cff66}.slotbox.green{border-color:#43e1a0;box-shadow:0 0 24px #28d98b66}.slotbox.gold{border-color:#ffc857;box-shadow:0 0 32px #ffc85788}.slotbox.rainbow{border:2px solid transparent;background:linear-gradient(#050e17,#050e17) padding-box,conic-gradient(red,#ffb52e,#fff45a,#35df76,#48caff,#a56aff,red) border-box;box-shadow:0 0 34px #d77affaa;animation:rainbowglow .7s infinite alternate}
+.slot-result{min-height:26px;font-weight:900;margin:7px 0 12px}.slot-result.blue{color:#63bfff}.slot-result.green{color:#5af0b1}.slot-result.gold{color:#ffd36b}.slot-result.rainbow{background:linear-gradient(90deg,#ff5a70,#ffd34d,#67ef9a,#61cfff,#d38aff);color:transparent;background-clip:text;font-size:21px}
+@keyframes pulse{from{filter:brightness(.8);transform:translateY(1px)}to{filter:brightness(1.8);transform:translateY(-1px)}}@keyframes rainbowglow{from{filter:brightness(1)}to{filter:brightness(1.45)}}
+.choice{background:#0a1b29;border:1px solid #2b4b62;border-radius:12px;padding:12px;margin:8px 0}.choice strong{display:block}.choice p{margin:5px 0;color:var(--muted);font-size:13px}.choice button{width:100%;margin-top:7px}.locked{opacity:.48}.tag{display:inline-block;border-radius:99px;padding:3px 8px;background:#21465d;color:#bcecff;font-size:11px;margin-left:5px}.log{white-space:pre-wrap;line-height:1.75;color:#d5e4ee;font-size:14px}.logitem{padding:10px 0;border-bottom:1px solid #223c50}.logitem:last-child{border:0}
+@media(max-width:500px){main{padding:14px 10px 36px}.panel{padding:13px}.stats{gap:5px}.stat b{font-size:19px}.stat{padding:9px 4px}.reel{min-height:66px}}
+</style>
+</head>
+<body><main>
+<div class="brand">CAREER SIMULATION PROJECT</div><header class="hero"><h1>FOOTBALL LIFE</h1><p>能力を伸ばし、自分だけのサッカー人生を切り開け。</p></header>
+<section id="setup" class="panel">
+<h2>選手登録</h2>
+<label>選手名</label><input id="playerName" maxlength="12" placeholder="選手名を入力">
+<div class="row"><div><label>ポジション</label><select id="position"><option>FW</option><option>MF</option><option>DF</option><option>GK</option></select></div><div><label>プレースタイル</label><select id="style"><option>バランス型</option><option>スピード型</option><option>テクニック型</option><option>フィジカル型</option><option>守備型</option></select></div></div>
+<p class="small">6歳からスタート。練習と成長抽選で能力を伸ばし、実力に合った進路を選ぼう。</p><button id="startBtn">選手人生を始める</button>
+</section>
+<section id="game" class="hidden">
+<div class="panel">
+<div class="row" style="align-items:center"><div><div class="small">PLAYER</div><strong id="nameDisplay">---</strong></div><div style="text-align:right"><div class="small">AGE / CAREER</div><strong><span id="age">6</span>歳 ・ <span id="stage">小学生</span></strong></div></div>
+<div class="overall"><div><div class="small">総合能力</div><div id="rank">育成中</div></div><strong id="overall">20</strong></div>
+<div class="stats" id="stats"></div>
+</div>
+<div class="panel">
+<h2>能力成長スロット</h2>
+<div class="slotbox" id="slotbox"><div class="slot-label">PLAYER DEVELOPMENT SLOT</div><div class="reels"><div class="reel" id="reel1">SPD</div><div class="reel" id="reel2">TEC</div><div class="reel" id="reel3">PHY</div></div><div class="slot-result" id="slotResult">練習して能力を成長させよう</div><button id="spinBtn">成長スロットを回す</button></div>
+<p class="small">1シーズンに1回。結果はランダム。青＝小成長、緑＝成長、金＝大成長、虹＝超成長！</p>
+</div>
+<div class="panel" id="careerPanel"><h2>進路選択</h2><div id="careerChoices"></div></div>
+<div class="panel"><h2>シーズンレポート</h2><div id="report" class="log">選手登録を完了しよう。</div><div class="row" style="margin-top:12px"><button id="nextBtn" class="goldbtn" disabled>シーズンを進める</button></div><p class="small" id="nextHint">まずは成長スロットを回そう。</p></div>
+<div class="panel"><h2>キャリア記録</h2><div id="history" class="log">まだ記録はありません。</div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let p=null, spun=false, ended=false, selectedRoute=null, history=[];
+const labels={speed:"スピード",tech:"テクニック",physical:"フィジカル",tactics:"戦術理解"};
+const keys=["speed","tech","physical","tactics"];
+function avg(){return Math.round(keys.reduce((s,k)=>s+p[k],0)/4)}
+function rank(){let n=avg();return n>=85?"世界トップ級":n>=75?"プロ候補":n>=60?"全国トップ級":n>=45?"強豪レベル":n>=30?"中堅レベル":"育成段階"}
+function stage(){return p.age<=12?"小学生":p.age<=15?"中学生":p.age<=18?"高校生":p.route==="大学"?"大学生":p.route==="プロ"?"プロ":"選手"}
+function stats(){ $("stats").innerHTML=keys.map(k=>`<div class="stat"><b>${p[k]}</b><span>${labels[k]}</span></div>`).join("");$("overall").textContent=avg();$("rank").textContent=rank();$("age").textContent=p.age;$("stage").textContent=stage();}
+function log(t){$("report").innerHTML=`<div class="logitem">${t}</div>`;history.unshift(`${p.age}歳｜${t}`);$("history").innerHTML=history.slice(0,12).map(x=>`<div class="logitem">${x}</div>`).join("")}
+function start(){let name=$("playerName").value.trim()||"無名の選手";p={name,position:$("position").value,style:$("style").value,age:6,speed:18,tech:20,physical:18,tactics:16,route:"小学生",season:0};if(p.style==="スピード型")p.speed+=5;if(p.style==="テクニック型")p.tech+=5;if(p.style==="フィジカル型")p.physical+=5;if(p.style==="守備型")p.tactics+=5;$("setup").classList.add("hidden");$("game").classList.remove("hidden");$("nameDisplay").textContent=p.name+" / "+p.position;stats();renderChoices();log("サッカー人生が始まった。まずは基礎を身につけよう。")}
+function renderChoices(){
+ if(ended)return;
+ const n=avg(),a=p.age;let choices=[];
+ if(a<=12){choices=[["地域の少年団",0,"基礎を学びながら成長する。","小学生年代の基本ルート"]];}
+ else if(a===13){choices=[["一般的な中学校",0,"部活動で経験を積む。","条件なし"],["強豪中学校",35,"高いレベルの環境で競争する。","総合能力35以上"],["Jクラブ・ジュニアユース",52,"プロを目指す育成組織に挑戦する。","総合能力52以上"]];}
+ else if(a===16){choices=[["一般的な高校",0,"試合経験を積みながら成長する。","条件なし"],["強豪高校",43,"全国大会を目指す環境。","総合能力43以上"],["Jクラブ・ユース",62,"プロ直結の育成環境に挑戦する。","総合能力62以上"]];}
+ else if(a===19){choices=[["大学サッカー",0,"大学で競技を続けながら成長する。","条件なし"],["強豪大学",58,"高い競技レベルでプロを目指す。","総合能力58以上"],["プロ契約に挑戦",76,"高い能力があれば高校卒業後にプロへ。","総合能力76以上"]];}
+ else if(p.route==="大学"&&a>=20&&a<=22){choices=[["大学で続ける",0,"大学で最後の成長を目指す。","22歳で進路判定"]];}
+ else if(p.route==="プロ"){choices=[["プロ選手としてシーズンを戦う",0,"リーグ戦で活躍を目指す。","プロキャリア"]];}
+ else {choices=[];}
+ if(a>22&&p.route==="大学"){retireOrPro();return}
+ $("careerChoices").innerHTML=choices.map((c,i)=>{let ok=n>=c[1];return `<div class="choice ${ok?"":"locked"}"><strong>${c[0]} ${ok?'<span class="tag">選択可能</span>':'<span class="tag">未解放</span>'}</strong><p>${c[2]}</p><p>${c[3]} ${ok?"":" / 現在 "+n}</p><button class="${ok?"":"secondary"}" ${ok?"":"disabled"} data-choice="${i}">${ok?"この進路を選ぶ":"能力が足りません"}</button></div>`}).join("");
+ document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>choose(choices[+b.dataset.choice][0])));
+}
+function choose(route){p.route=route.includes("プロ")?"プロ":route.includes("大学")?"大学":route.includes("ユース")?"ユース":route.includes("強豪")?"強豪":route.includes("ジュニアユース")?"ジュニアユース":route.includes("中学校")?"中学校":route.includes("高校")?"高校":"地域クラブ";log(`進路を決定：${route}。新しい環境で成長を目指す。`);stats();renderChoices();updateNext()}
+function updateNext(){let ok=spun||p.route==="プロ";$("nextBtn").disabled=!ok;$("nextHint").textContent=ok?"次のシーズンへ進めるよ。":"まずは成長スロットを回そう。"}
+function spin(){
+ if(spun||ended)return;spun=true;$("spinBtn").disabled=true;$("slotResult").textContent="能力抽選中…";$("slotResult").className="slot-result";$("slotbox").className="slotbox";
+ const names=["SPD","TEC","PHY","TAC"];let ticks=0;let timer=setInterval(()=>{for(let i=0;i<3;i++)$("reel"+(i+1)).textContent=names[Math.floor(Math.random()*4)]+" +"+(1+Math.floor(Math.random()*9));ticks++;if(ticks>18){clearInterval(timer);finishSpin()}},75);
+}
+function finishSpin(){
+ let r=Math.random(),tier,amount,cls;
+ if(r<.52){tier="青";amount=1+Math.floor(Math.random()*2);cls="blue"}
+ else if(r<.83){tier="緑";amount=2+Math.floor(Math.random()*3);cls="green"}
+ else if(r<.97){tier="金";amount=4+Math.floor(Math.random()*4);cls="gold"}
+ else{tier="虹";amount=8+Math.floor(Math.random()*6);cls="rainbow"}
+ let target=keys[Math.floor(Math.random()*4)];p[target]=Math.min(99,p[target]+amount);$("reel1").textContent=labels[target];$("reel2").textContent="+"+amount;$("reel3").textContent=tier+" RANK";$("slotbox").classList.add(cls);$("slotResult").className="slot-result "+cls;$("slotResult").textContent=`${tier}演出！ ${labels[target]} が ${amount} 上昇！`;stats();log(`${tier}演出！ ${labels[target]}が${amount}上昇。現在の総合能力は${avg()}。`);updateNext();renderChoices();
+}
+function nextSeason(){
+ if(!spun&&!ended)return;
+ if(p.route==="プロ"){p.age++;p.season++;let boost=1+Math.floor(Math.random()*3);let k=keys[Math.floor(Math.random()*4)];p[k]=Math.min(99,p[k]+boost);spun=false;$("spinBtn").disabled=false;$("slotResult").textContent="次のシーズンも成長を狙おう";log(`プロ ${p.season}年目。リーグ戦で経験を積み、${labels[k]}が${boost}上昇。`);stats();updateNext();return}
+ p.age++;p.season++;spun=false;$("spinBtn").disabled=false;$("slotResult").textContent="新しいシーズンが始まった";$("slotbox").className="slotbox";$("reel1").textContent="SPD";$("reel2").textContent="TEC";$("reel3").textContent="PHY";
+ let k=keys[Math.floor(Math.random()*4)];p[k]=Math.min(99,p[k]+1);log(`${p.age}歳のシーズンが始まった。日々の練習で${labels[k]}が1上昇。`);stats();if(p.route==="大学"&&p.age>22){retireOrPro();return}renderChoices();updateNext();
+}
+function retireOrPro(){
+ if(avg()>=68){p.route="プロ";p.age=23;log(`大学での挑戦を終え、総合能力${avg()}でプロ入り！プロ選手として新たなキャリアが始まる。`);stats();renderChoices();spun=false;$("spinBtn").disabled=false;$("nextBtn").disabled=false;$("nextHint").textContent="プロとして次のシーズンへ進めるよ。"}
+ else{ended=true;$("careerPanel").classList.add("hidden");$("slotbox").classList.add("hidden");$("nextBtn").disabled=true;$("nextHint").textContent="選手人生はここで終了。";log(`22歳で大学生活を終了。総合能力は${avg()}。プロ入り基準に届かず、ここで現役を引退した。`);$("nextHint").textContent="現役引退。お疲れさまでした。"}
+}
+$("startBtn").addEventListener("click",start);$("spinBtn").addEventListener("click",spin);$("nextBtn").addEventListener("click",nextSeason);
+</script></body></html>
